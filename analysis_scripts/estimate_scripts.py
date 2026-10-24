@@ -545,15 +545,14 @@ def check_thresholds(
                 
         output_size = selected_df.shape[0]
         
-        # Calculate classification rates by true particle type
+        # Classification rates by true particle type
         rate_df = selected_df.groupby('mc_pid').value_counts(normalize=True).reset_index(name='fraction')
         
-        # Extract correctly classified samples (where true ID matches predicted ID)
         corrected_class = rate_df[rate_df.mc_pid == rate_df.pred_pid]
         
         track_part.append(output_size / input_size)  # Tracks Selection Efficiency
         
-        # Assuming fixed order: [pi, K, p]
+        # Order: [pi, K, p]
         if len(corrected_class) >= 3:
             pi_as_pi.append(corrected_class.fraction.iloc[0])
             k_as_k.append(corrected_class.fraction.iloc[1]) 
@@ -577,7 +576,7 @@ def check_thresholds(
     ax.set_title('Classification Performance vs. Probability Thresholds')
     
     ax.set_xticks(np.arange(len(thresholds)))
-    ax.set_xticklabels([str(thresh) for thresh in thresholds], rotation=45)
+    ax.set_xticklabels(list(map(lambda x: round(x, 1), thresholds[:, 0])), rotation=45)
     
     ax.legend()
     plt.tight_layout()
