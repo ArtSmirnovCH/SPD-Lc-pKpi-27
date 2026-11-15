@@ -700,11 +700,11 @@ def fit_distr_double_gauss_and_pol1(
     
     initial_guess = [
         # for TSSA, total cut-based 1, total cut-based 3
-        initial_amplitude, 2.285, 0.1 * data_range,  # Gaussian 1
-        initial_amplitude, 2.286, 0.1 * data_range,  # Gaussian 2  
+        # initial_amplitude, 2.285, 0.1 * data_range,  # Gaussian 1
+        # initial_amplitude, 2.286, 0.1 * data_range,  # Gaussian 2  
         # total cut-based 4
-        # initial_amplitude, 2.285, 0.05,  # Gaussian 1
-        # initial_amplitude, 2.286, 0.01,  # Gaussian 2 
+        initial_amplitude, 2.285, 0.02,  # Gaussian 1
+        initial_amplitude, 2.286, 0.01,  # Gaussian 2 
         # ML
         # initial_amplitude, 2.285, 0.05,  # Gaussian 1
         # initial_amplitude, 2.286, 0.05,  # Gaussian 2 
@@ -712,8 +712,10 @@ def fit_distr_double_gauss_and_pol1(
     ]
     
     bounds = [
-        (0, None), (2.284, 2.287), (1e-6, 0.5 * data_range),  # Gaussian 1
-        (0, None), (2.284, 2.287), (1e-6, 0.5 * data_range),  # Gaussian 2
+        # (0, None), (2.284, 2.287), (1e-6, 0.5 * data_range),  # Gaussian 1
+        # (0, None), (2.284, 2.287), (1e-6, 0.5 * data_range),  # Gaussian 2
+        (0, None), (2.284, 2.287), (1e-6, 0.05),  # Gaussian 1
+        (0, None), (2.284, 2.287), (1e-6, 0.05),  # Gaussian 2
         (0, None), (None, None)   # Pol1
     ]
     

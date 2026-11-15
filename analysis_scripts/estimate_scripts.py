@@ -912,7 +912,7 @@ def calculate_sb_ratio_2gauss_pol1(
         variance_S = gradient_S @ cov_matrix @ gradient_S
         variance_B = gradient_B @ cov_matrix @ gradient_B
         variance_R = gradient_R @ cov_matrix @ gradient_R
- 
+    
         variance_S = max(variance_S, 0.0)
         variance_B = max(variance_B, 0.0)
         variance_R = max(variance_R, 0.0)
