@@ -16,7 +16,7 @@ class CFG:
     mass_interval = (2.24763, 2.32497)
     
     # Physical constants
-    sigma_MB = 38 * 1e-3 * 1e-24                # Minimum bias cross-section in cm2
+    sigma_MB = 32.9 * 1e-3 * 1e-24                # Minimum bias cross-section in cm2
     cross_section_Lc_plus = 4 * 1e-6 * 1e-24    # Lc+(4122) cross-section in cm2
     L = 1e32                                    # Luminosity in cm-2s-1
     t = 31536000                                # Time period in seconds (1 year)

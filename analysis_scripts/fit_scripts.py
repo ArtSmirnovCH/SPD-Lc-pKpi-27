@@ -1193,12 +1193,12 @@ def fit_distr_double_gauss_and_pol1(
                 y=counts,
                 yerr=errors, 
                 fmt='o',
-                markersize=5,
+                markersize=3,
                 capsize=3,
                 capthick=1, 
                 color='black',
                 ecolor='gray',
-                alpha=0.7,
+                alpha=0.4,
                 linewidth=1,
                 label='Data'
             )
